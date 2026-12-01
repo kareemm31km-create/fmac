@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>OJ RUN — بوست اليوم 3</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  /* بوست 4:5 — 1080×1350، بنفس ترويسة وتذييل بوست اليوم 1 */
+  .stage { width:1080px; height:1350px; }
+  .head { position:absolute; top:0; left:0; width:1080px; -webkit-mask-image:linear-gradient(#000 70%,transparent); }
+  .foot { -webkit-mask-image:linear-gradient(transparent,#000 35%); }
+  .foot { position:absolute; bottom:0; left:0; width:1080px; }
+  .ghostword { top:260px; font-size:760px; }
+  .title { position:absolute; top:225px; width:100%; text-align:center; font:900 130px/1 Cairo; }
+  .sub { position:absolute; top:400px; width:100%; text-align:center; font:700 42px/1.3 Cairo; color:#d9d9d9; }
+  .map { position:absolute; top:490px; left:150px; width:780px; height:440px; }
+  .map .grid { stroke:#ffffff10; stroke-width:2; }
+  .map .route { fill:none; stroke:var(--red); stroke-width:16; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 14px #e3141ab0); }
+  .lbl { font:800 30px 'Barlow Condensed'; letter-spacing:4px; fill:#fff; }
+  .date { position:absolute; top:935px; width:100%; text-align:center; direction:ltr; font:800 170px/1 'Barlow Condensed'; }
+  .date b { color:var(--red); }
+  .pill { position:absolute; top:1112px; left:50%; transform:translateX(-50%) skewX(-10deg);
+    background:#fff; color:var(--red); padding:2px 40px 8px; font:900 44px/1.3 Cairo; }
+  .pill span { display:inline-block; transform:skewX(10deg); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="bg"></div>
+  <div class="ghostword">OJ</div>
+  <img class="head" src="../assets/header_strip.png" alt="">
+  <div class="title">المسار</div>
+  <div class="sub">{{SUB}}</div>
+  <svg class="map" viewBox="0 0 900 560" preserveAspectRatio="xMidYMid meet">
+    <g class="grid">
+      <line x1="0" y1="140" x2="900" y2="140"/><line x1="0" y1="280" x2="900" y2="280"/><line x1="0" y1="420" x2="900" y2="420"/>
+      <line x1="225" y1="0" x2="225" y2="560"/><line x1="450" y1="0" x2="450" y2="560"/><line x1="675" y1="0" x2="675" y2="560"/>
+    </g>
+    <path class="route" d="M820 470 C 700 470, 690 360, 600 340 S 430 400, 380 300 S 420 140, 300 110 S 120 160, 90 90"/>
+    <circle cx="820" cy="470" r="26" fill="#fff"/><circle cx="820" cy="470" r="11" fill="#e3141a"/>
+    <text class="lbl" x="820" y="532" text-anchor="middle">START</text>
+    <rect x="62" y="62" width="56" height="56" fill="#fff"/>
+    <rect x="62" y="62" width="14" height="14" fill="#111"/><rect x="90" y="62" width="14" height="14" fill="#111"/>
+    <rect x="76" y="76" width="14" height="14" fill="#111"/><rect x="104" y="76" width="14" height="14" fill="#111"/>
+    <rect x="62" y="90" width="14" height="14" fill="#111"/><rect x="90" y="90" width="14" height="14" fill="#111"/>
+    <rect x="76" y="104" width="14" height="14" fill="#111"/><rect x="104" y="104" width="14" height="14" fill="#111"/>
+    <text class="lbl" x="90" y="40" text-anchor="middle">FINISH</text>
+  </svg>
+  <div class="date">12<b>.</b>12</div>
+  <div class="pill"><span>باقي 8 أيام</span></div>
+  <img class="foot" src="../assets/footer_strip.png" alt="">
+</div>
+</body>
+</html>

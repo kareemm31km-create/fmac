@@ -1,0 +1,11 @@
+{
+  "day03": {
+    "reelTemplate": "day03_reel.html",
+    "postTemplate": "day03_post.html",
+    "duration": 13.5,
+    "audio": "audio/day01_track.wav",
+    "SUB": "مسارك نحو خط النهاية… يُكشف قريباً",
+    "CAR": "car_c9_block.jpg",
+    "CAP": "OMODA C9"
+  }
+}

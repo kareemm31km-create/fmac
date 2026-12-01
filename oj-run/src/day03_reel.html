@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>OJ RUN — اليوم 3</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  /* اليوم 3 · باقي 8 أيام · المسار — 13.5 ث، 1080×1920 */
+  :root { --dur: 13.5s; }
+  .stage { width:1080px; height:1920px; }
+
+  /* 0–1 ث: ومضات */
+  .streak { position:absolute; height:6px; border-radius:3px; }
+  .s1 { top:760px; width:300px; background:#e6e6e6; animation: sweepL 1.4s cubic-bezier(.6,0,.2,1) 0s both; }
+  .s2 { top:1150px; width:380px; background:var(--red); animation: sweepR 1.4s cubic-bezier(.6,0,.2,1) .15s both; }
+  @keyframes sweepL { from{ right:-400px } to{ right:1300px } }
+  @keyframes sweepR { from{ left:-450px } to{ left:1300px } }
+
+  /* الشعار: يظهر في الوسط ثم يصعد */
+  .logo { position:absolute; width:620px; left:230px; top:620px;
+    animation: logoIn .7s cubic-bezier(.2,1.3,.4,1) .9s both, logoUp .8s cubic-bezier(.7,0,.2,1) 2.7s both, fadeOut .35s ease 8.3s forwards; }
+  @keyframes logoIn { from{ opacity:0; transform:scale(.6) skewX(-8deg); filter:blur(10px) } to{ opacity:1; transform:none; filter:none } }
+  @keyframes logoUp { to{ width:430px; left:325px; top:150px } }
+  .tag { position:absolute; top:960px; width:100%; text-align:center; direction:ltr;
+    font:700 34px/1 'Barlow Condensed'; letter-spacing:14px; color:var(--red);
+    animation: fadeUp .5s ease 1.4s both, fadeOut .3s ease 2.6s forwards; }
+  .tagline { position:absolute; top:1010px; left:340px; width:400px; height:3px; background:#fff; opacity:.8;
+    transform-origin:right; animation: grow .6s ease 1.3s both, fadeOut .3s ease 2.6s forwards; }
+
+  /* المحتوى */
+  .title { position:absolute; top:440px; width:100%; text-align:center;
+    font:900 150px/1 Cairo; color:#fff; animation: fadeUp .6s cubic-bezier(.2,1,.3,1) 3.2s both, fadeOut .35s ease 8.3s forwards; }
+  .sub { position:absolute; top:640px; width:100%; text-align:center;
+    font:700 50px/1.3 Cairo; color:#d9d9d9; animation: fadeUp .6s ease 3.5s both, fadeOut .35s ease 8.3s forwards; }
+
+  .map { position:absolute; top:760px; left:90px; width:900px; height:560px;
+    animation: fadeIn .5s ease 3.3s both, fadeOut .35s ease 8.3s forwards; }
+  .map .grid { stroke:#ffffff10; stroke-width:2; }
+  .map .ghost { fill:none; stroke:#ffffff22; stroke-width:16; stroke-linecap:round; stroke-linejoin:round; }
+  .map .route { fill:none; stroke:var(--red); stroke-width:16; stroke-linecap:round; stroke-linejoin:round;
+    stroke-dasharray:2400; stroke-dashoffset:2400; filter:drop-shadow(0 0 14px #e3141ab0);
+    animation: draw 3.2s cubic-bezier(.45,0,.25,1) 3.9s both; }
+  @keyframes draw { to{ stroke-dashoffset:0 } }
+  .pin { animation: pop .45s cubic-bezier(.2,1.6,.4,1) both; transform-box:fill-box; transform-origin:center; }
+  .pin.start { animation-delay:3.8s } .pin.finish { animation-delay:7.0s }
+  @keyframes pop { from{ transform:scale(0) } to{ transform:scale(1) } }
+  .lbl { font:800 30px 'Barlow Condensed'; letter-spacing:4px; fill:#fff; direction:ltr; }
+
+  .date { position:absolute; top:1330px; width:100%; text-align:center; direction:ltr;
+    font:800 230px/1 'Barlow Condensed'; color:#fff; animation: fadeUp .6s cubic-bezier(.2,1,.3,1) 5.0s both, fadeOut .35s ease 8.3s forwards; }
+  .date b { color:var(--red); }
+  .pill { position:absolute; top:1590px; left:50%; transform:translateX(-50%) skewX(-10deg);
+    background:#fff; color:var(--red); padding:4px 46px 10px; font:900 54px/1.3 Cairo;
+    animation: pillIn .5s cubic-bezier(.2,1.5,.4,1) 5.6s both, fadeOut .35s ease 8.3s forwards; }
+  .pill span { display:inline-block; transform:skewX(10deg); }
+  @keyframes pillIn { from{ opacity:0; transform:translateX(-50%) skewX(-10deg) scale(.4) } to{ opacity:1; transform:translateX(-50%) skewX(-10deg) scale(1) } }
+
+  .footer { -webkit-mask-image:linear-gradient(transparent,#000 35%); position:absolute; left:0; bottom:0; width:1080px; animation: slideUp .6s cubic-bezier(.2,1,.3,1) 3.0s both, fadeOut .35s ease 8.3s forwards; }
+  @keyframes slideUp { from{ transform:translateY(100%) } to{ transform:none } }
+  .slash { position:absolute; right:-40px; bottom:150px; width:520px; height:110px; background:var(--red);
+    clip-path:polygon(18% 0,100% 0,100% 100%,0 100%); animation: slashIn .5s ease 3.2s both, fadeOut .35s ease 8.3s forwards; }
+  @keyframes slashIn { from{ transform:translateX(100%) } to{ transform:none } }
+
+  /* 8.6–13.5 ث: بطاقة العربية */
+  .card { position:absolute; inset:0; animation: fadeIn .45s ease 8.6s both; }
+  .card .top { position:absolute; top:110px; width:430px; left:325px; }
+  .card .lab { position:absolute; top:430px; width:100%; text-align:center; direction:ltr;
+    font:700 30px 'Barlow Condensed'; letter-spacing:12px; color:#9a9a9a; }
+  .brand { position:absolute; top:490px; width:100%; text-align:center; direction:ltr; white-space:nowrap;
+    font:800 104px/1 'Barlow Condensed'; letter-spacing:6px; color:#fff; }
+  .brand i { font-style:normal; color:var(--red); }
+  .brand .rest { display:inline-block; overflow:hidden; vertical-align:top; max-width:0;
+    animation: open 1s cubic-bezier(.7,0,.2,1) 9.6s both; }
+  @keyframes open { to{ max-width:420px } }
+  .car { position:absolute; top:640px; left:-30px; width:1140px;
+    -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 48%, #000 62%, transparent 100%);
+    animation: carIn 1.2s cubic-bezier(.2,1,.3,1) 8.8s both, drift 5s linear 8.8s both; }
+  @keyframes carIn { from{ opacity:0; filter:brightness(.2) } to{ opacity:1; filter:none } }
+  @keyframes drift { from{ transform:scale(1.04) } to{ transform:scale(1.1) } }
+  .cap { position:absolute; top:1560px; width:100%; text-align:center; direction:ltr;
+    font:700 58px 'Barlow Condensed'; color:#fff; animation: fadeUp .6s ease 10.3s both; }
+  .cap b { font-weight:800; }
+  .card .footer { animation: slideUp .6s cubic-bezier(.2,1,.3,1) 10.6s both; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="bg"></div>
+  <div class="ghostword">OJ</div>
+
+  <div class="streak s1"></div><div class="streak s2"></div>
+  <div class="tagline"></div><div class="tag">THE ROUTE</div>
+  <img class="logo" src="../assets/ojrun_logo.png" alt="">
+
+  <div class="title">المسار</div>
+  <div class="sub">{{SUB}}</div>
+
+  <svg class="map" viewBox="0 0 900 560">
+    <g class="grid">
+      <line x1="0" y1="140" x2="900" y2="140"/><line x1="0" y1="280" x2="900" y2="280"/><line x1="0" y1="420" x2="900" y2="420"/>
+      <line x1="225" y1="0" x2="225" y2="560"/><line x1="450" y1="0" x2="450" y2="560"/><line x1="675" y1="0" x2="675" y2="560"/>
+    </g>
+    <path class="ghost" d="M820 470 C 700 470, 690 360, 600 340 S 430 400, 380 300 S 420 140, 300 110 S 120 160, 90 90"/>
+    <path class="route" d="M820 470 C 700 470, 690 360, 600 340 S 430 400, 380 300 S 420 140, 300 110 S 120 160, 90 90"/>
+    <g class="pin start"><circle cx="820" cy="470" r="26" fill="#fff"/><circle cx="820" cy="470" r="11" fill="#e3141a"/></g>
+    <text class="lbl" x="820" y="532" text-anchor="middle">START</text>
+    <g class="pin finish">
+      <rect x="62" y="62" width="56" height="56" fill="#fff"/>
+      <rect x="62" y="62" width="14" height="14" fill="#111"/><rect x="90" y="62" width="14" height="14" fill="#111"/>
+      <rect x="76" y="76" width="14" height="14" fill="#111"/><rect x="104" y="76" width="14" height="14" fill="#111"/>
+      <rect x="62" y="90" width="14" height="14" fill="#111"/><rect x="90" y="90" width="14" height="14" fill="#111"/>
+      <rect x="76" y="104" width="14" height="14" fill="#111"/><rect x="104" y="104" width="14" height="14" fill="#111"/>
+    </g>
+    <text class="lbl" x="90" y="40" text-anchor="middle">FINISH</text>
+  </svg>
+
+  <div class="date">12<b>.</b>12</div>
+  <div class="pill"><span>باقي 8 أيام</span></div>
+  <div class="slash"></div>
+  <img class="footer" src="../assets/footer_strip.png" alt="">
+
+  <div class="card">
+    <img class="car" src="../assets/{{CAR}}" alt="">
+    <img class="top" src="../assets/ojrun_logo.png" alt="">
+    <div class="lab">OJ RUN</div>
+    <div class="brand"><i>O</i><span class="rest">MODA</span> <i>|</i> <i>J</i><span class="rest">AECOO</span></div>
+    <div class="cap"><b>{{CAP}}</b> · OJ RUN · 12.12</div>
+    <img class="footer" src="../assets/footer_strip.png" alt="">
+  </div>
+</div>
+</body>
+</html>

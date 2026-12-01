@@ -1,0 +1,20 @@
+@font-face { font-family:Cairo; font-weight:600; src:url(../fonts/cairo-arabic-600-normal.woff2) format('woff2'); unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF; }
+@font-face { font-family:Cairo; font-weight:700; src:url(../fonts/cairo-arabic-800-normal.woff2) format('woff2'); unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF; }
+@font-face { font-family:Cairo; font-weight:900; src:url(../fonts/cairo-arabic-900-normal.woff2) format('woff2'); unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF; }
+@font-face { font-family:Cairo; font-weight:400 900; src:url(../fonts/cairo-latin-700-normal.woff2) format('woff2'); unicode-range:U+0000-00FF; }
+@font-face { font-family:'Barlow Condensed'; font-weight:700; src:url(../fonts/barlow-condensed-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family:'Barlow Condensed'; font-weight:800; src:url(../fonts/barlow-condensed-latin-800-normal.woff2) format('woff2'); }
+
+:root { --red:#e3141a; --bg:#1d1c21; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { background:var(--bg); overflow:hidden; }
+.stage { position:relative; overflow:hidden; color:#fff; }
+.bg { position:absolute; inset:0;
+  background: radial-gradient(ellipse 80% 50% at 50% 40%, #2a2930 0%, #1d1c21 60%, #141317 100%); }
+.ghostword { position:absolute; top:520px; left:-60px; direction:ltr; font:800 900px/1 'Barlow Condensed';
+  color:transparent; -webkit-text-stroke:2px #ffffff0c; letter-spacing:-20px; pointer-events:none; }
+
+@keyframes fadeIn  { from{ opacity:0 } to{ opacity:1 } }
+@keyframes fadeOut { from{ opacity:1 } to{ opacity:0 } }
+@keyframes fadeUp  { from{ opacity:0; transform:translateY(40px) } to{ opacity:1; transform:none } }
+@keyframes grow    { from{ transform:scaleX(0) } to{ transform:scaleX(1) } }
