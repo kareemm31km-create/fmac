@@ -1,0 +1,87 @@
+[
+ {
+  "start": 0.12,
+  "end": 2.71,
+  "speaker": "آدم",
+  "text": "واحد لحدّ آخر الخط",
+  "file": "vo/adam_01.mp3"
+ },
+ {
+  "start": 2.9,
+  "end": 6.06,
+  "speaker": "سلمى",
+  "text": "آدم قاعد ورا. شوف الورقة هتمشي إزاي.",
+  "file": "vo/salma_01.mp3"
+ },
+ {
+  "start": 9.0,
+  "end": 11.27,
+  "speaker": "راكب قدّام",
+  "text": "واحد لآخر الخط",
+  "file": "vo/pax_front.mp3"
+ },
+ {
+  "start": 15.0,
+  "end": 17.27,
+  "speaker": "راكب",
+  "text": "باقي آخر الخط يا جماعة",
+  "file": "vo/pax_change.mp3"
+ },
+ {
+  "start": 21.1,
+  "end": 23.37,
+  "speaker": "آدم",
+  "text": "أيوه، بتاعي. تسلم.",
+  "file": "vo/adam_02.mp3"
+ },
+ {
+  "start": 0.0,
+  "sfx": "paper",
+  "desc": "الورقة في إيد آدم (أول فريم)"
+ },
+ {
+  "start": 3.1,
+  "sfx": "paper",
+  "desc": "إيد ← إيد"
+ },
+ {
+  "start": 4.6,
+  "sfx": "paper",
+  "desc": "إيد ← إيد"
+ },
+ {
+  "start": 6.2,
+  "sfx": "paper",
+  "desc": "إيد ← إيد"
+ },
+ {
+  "start": 8.4,
+  "sfx": "paper",
+  "desc": "الورقة توصل للراكب اللي قدّام"
+ },
+ {
+  "start": 11.5,
+  "sfx": "coins",
+  "desc": "السواق يرجّع الباقي: فكة في الإيد"
+ },
+ {
+  "start": 17.4,
+  "sfx": "coins_soft",
+  "desc": "الباقي راجع لورا"
+ },
+ {
+  "start": 18.8,
+  "sfx": "paper",
+  "desc": "إيد ← إيد"
+ },
+ {
+  "start": 20.2,
+  "sfx": "coins_soft",
+  "desc": "إيد ← إيد"
+ },
+ {
+  "start": 23.45,
+  "sfx": "coins_end",
+  "desc": "الفكة تنزل في كفّ آدم (القفلة)"
+ }
+]
