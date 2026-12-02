@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ستوريبورد الأجرة</title>
+<style>
+@font-face { font-family:Cairo; font-weight:600; src:url(cairo-arabic-600-normal.woff2); unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF; }
+@font-face { font-family:Cairo; font-weight:800; src:url(cairo-arabic-800-normal.woff2); unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF; }
+@font-face { font-family:Cairo; font-weight:900; src:url(cairo-arabic-900-normal.woff2); unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF; }
+@font-face { font-family:Cairo; font-weight:400 900; src:url(cairo-latin-700-normal.woff2); unicode-range:U+0000-00FF; }
+/* هوية مؤقتة: لافتة شارع أزرق وأبيض + خردلي. تتبدّل بملفات هوية «ع الناصية» */
+:root { --blue:#1f4e8c; --ink:#1b1b1f; --paper:#f4efe6; --mustard:#f2b134; --red:#c8312b; --line:#9aa3b2; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { width:2400px; background:var(--paper); font-family:Cairo; color:var(--ink); padding:56px 60px 60px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:4px solid var(--ink); padding-bottom:18px; margin-bottom:34px; }
+header h1 { font:900 58px/1.1 Cairo; }
+header h1 span { background:var(--blue); color:#fff; padding:0 18px 6px; border-radius:6px; margin-left:12px; }
+header .meta { font:600 26px/1.5 Cairo; text-align:left; direction:ltr; }
+.stamp { display:inline-block; margin-top:22px !important; border:4px solid var(--red); color:var(--red); font:900 30px Cairo; padding:2px 18px; white-space:nowrap; margin-top:6px; background:#fff; direction:rtl; }
+.grid { display:grid; grid-template-columns:repeat(6, 1fr); gap:26px; }
+.p { background:#fff; border:2px solid #d8d2c6; border-radius:10px; overflow:hidden; }
+.frame { position:relative; aspect-ratio:9/16; background:#e9e5dc; border-bottom:2px solid #d8d2c6; }
+.frame svg { position:absolute; inset:0; width:100%; height:100%; }
+.tc { position:absolute; top:10px; right:10px; background:var(--ink); color:#fff; font:800 22px/1 Cairo; padding:6px 10px 8px; border-radius:4px; direction:ltr; }
+.ost { position:absolute; top:60px; left:18px; right:18px; text-align:center; background:var(--blue); color:#fff; font:900 30px/1.35 Cairo; padding:6px 8px 10px; border-radius:6px; }
+.sub { position:absolute; bottom:112px; left:14px; right:52px; text-align:center; font:800 20px/1.45 Cairo; color:#fff; background:#000a; padding:4px 6px 6px; border-radius:4px; }
+.safe { position:absolute; right:0; top:38%; bottom:10%; width:38px; background:repeating-linear-gradient(45deg,#c8312b33 0 6px,transparent 6px 12px); border-left:2px dashed #c8312b88; }
+.safeb { position:absolute; left:0; right:0; bottom:0; height:96px; background:repeating-linear-gradient(45deg,#c8312b33 0 6px,transparent 6px 12px); border-top:2px dashed #c8312b88; }
+.body { padding:16px 18px 20px; font:600 21px/1.55 Cairo; }
+.body h3 { font:900 25px/1.3 Cairo; margin-bottom:8px; }
+.row { margin-bottom:6px; }
+.row b { color:var(--blue); font-weight:800; }
+.tag { display:inline-block; margin-top:8px; background:var(--mustard); font:800 19px/1.4 Cairo; padding:2px 10px 4px; border-radius:4px; }
+.tag.v { background:#fde2df; color:var(--red); }
+.legend { margin-top:30px; display:flex; gap:40px; font:600 22px/1.5 Cairo; align-items:center; flex-wrap:wrap; }
+.legend i { display:inline-block; width:34px; height:20px; vertical-align:middle; margin-left:8px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1><span>ع الناصية</span>حكاية من الشارع · الأجرة في الميكروباص</h1>
+    <div class="stamp">اقتراح معلّق: فحص سجل المنشور لسه ماتعملش، ممنوع التصدير واعتماد العنوان</div>
+  </div>
+  <div class="meta">3alnasya_street_microbus_fare_v01_review<br>9:16 · 1080×1920 · ~24s · storyboard v01</div>
+</header>
+
+<div class="grid">
+
+<!-- 1 -->
+<div class="p"><div class="frame">
+  <svg viewBox="0 0 360 640">
+    <rect x="0" y="0" width="360" height="640" fill="#d9d4c8"/>
+    <rect x="30" y="230" width="300" height="260" rx="10" fill="#cfc8b8"/>
+    <!-- إيد بتسلّم ورقة -->
+    <path d="M330 470 C 260 470 220 440 190 410 L 150 380 C 140 372 146 356 160 360 L 205 378 L 200 330 C 198 318 214 314 218 326 L 232 372 L 240 320 C 242 308 258 310 258 322 L 254 380 L 268 336 C 272 324 288 328 286 340 L 278 392 C 300 420 330 430 360 430 Z" fill="#b98463" stroke="#7a5038" stroke-width="3"/>
+    <rect x="70" y="300" width="120" height="66" rx="4" fill="#e8e4d6" stroke="#6d7a62" stroke-width="3" transform="rotate(-18 130 333)"/>
+    <text x="130" y="340" text-anchor="middle" font-family="Cairo" font-size="16" font-weight="800" fill="#6d7a62" transform="rotate(-18 130 333)">ورقة · بدون فئة</text>
+    <path d="M60 280 l-30 -12 M56 300 l-34 -4 M58 320 l-32 6" stroke="#1b1b1f" stroke-width="4" stroke-linecap="round"/>
+    <text x="260" y="215" text-anchor="middle" font-family="Cairo" font-size="18" font-weight="800" fill="#1b1b1f">إيد آدم (تمثيل)</text>
+  </svg>
+  <div class="tc">0:00–0:02</div>
+  <div class="ost">الأجرة هتوصل إزاي؟</div>
+  <div class="sub">آدم: واحد لحدّ آخر الخط</div>
+  <div class="safe"></div><div class="safeb"></div>
+</div>
+<div class="body">
+  <h3>1 · كلوز الإيد</h3>
+  <div class="row"><b>لقطة:</b> الإيد بتتمد بالورقة لقدّام من أول فريم. مافيش لوجو ولا مقدمة.</div>
+  <div class="row"><b>صوت:</b> آدم «واحد لحدّ آخر الخط» + همهمة عربية واقفة.</div>
+  <div class="row"><b>من غير صوت:</b> السؤال مكتوب على الشاشة من الفريم الأول.</div>
+  <span class="tag">تصوير مطلوب: إيد ممثّل بإذن، وورقة الفئة بتاعتها مش باينة</span>
+</div></div>
+
+<!-- 2 -->
+<div class="p"><div class="frame">
+  <svg viewBox="0 0 360 640">
+    <rect width="360" height="640" fill="#dcd6ca"/>
+    <!-- جوه الميكروباص من ورا -->
+    <polygon points="40,600 320,600 270,170 90,170" fill="#c9c2b2"/>
+    <rect x="110" y="140" width="140" height="70" rx="8" fill="#a9c2d8" stroke="#555" stroke-width="3"/>
+    <text x="180" y="182" text-anchor="middle" font-family="Cairo" font-size="16" font-weight="800">زجاج قدّام</text>
+    <rect x="125" y="215" width="50" height="60" rx="10" fill="#5b5f6b"/><text x="150" y="292" text-anchor="middle" font-family="Cairo" font-size="14" font-weight="800">ظهر السواق</text>
+    <rect x="80" y="320" width="200" height="34" rx="6" fill="#8b6f52"/>
+    <rect x="65" y="410" width="230" height="38" rx="6" fill="#8b6f52"/>
+    <rect x="45" y="510" width="270" height="44" rx="6" fill="#8b6f52"/>
+    <circle cx="270" cy="490" r="26" fill="#1f4e8c"/><text x="270" y="497" text-anchor="middle" font-family="Cairo" font-size="18" font-weight="900" fill="#fff">آدم</text>
+    <path d="M250 470 C 220 420 200 380 190 300" stroke="#c8312b" stroke-width="6" fill="none" stroke-dasharray="12 8" marker-end="url(#a)"/>
+    <defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c8312b"/></marker></defs>
+    <text x="70" y="600" font-family="Cairo" font-size="15" font-weight="800">آخر كرسي ←</text>
+  </svg>
+  <div class="tc">0:02–0:08</div>
+  <div class="sub">سلمى: آدم قاعد ورا.<br>شوف الورقة هتمشي إزاي.</div>
+  <div class="safe"></div><div class="safeb"></div>
+</div>
+<div class="body">
+  <h3>2 · لقطة أوسع</h3>
+  <div class="row"><b>لقطة:</b> من ورا كتف آدم: آخر كرسي وظهر السواق. نتبع نفس الورقة وهي بتتنقل من إيد لإيد لقدّام.</div>
+  <div class="row"><b>صوت:</b> سلمى (صوت من برّه الكادر).</div>
+  <div class="row"><b>الركاب:</b> إيدين وأكتاف بس، من غير وشوش.</div>
+  <span class="tag">تصوير مطلوب: عربية واقفة، 3–4 إيدين لممثلين</span>
+</div></div>
+
+<!-- 3 -->
+<div class="p"><div class="frame">
+  <svg viewBox="0 0 360 640">
+    <rect width="360" height="640" fill="#d8d2c4"/>
+    <rect x="20" y="120" width="320" height="150" rx="10" fill="#a9c2d8" stroke="#555" stroke-width="3"/>
+    <text x="180" y="200" text-anchor="middle" font-family="Cairo" font-size="18" font-weight="800">الشارع · العربية واقفة</text>
+    <circle cx="300" cy="150" r="18" fill="#c8312b"/><rect x="290" y="146" width="20" height="8" fill="#fff"/>
+    <rect x="200" y="290" width="120" height="180" rx="40" fill="#5b5f6b"/><text x="260" y="390" text-anchor="middle" font-family="Cairo" font-size="16" font-weight="800" fill="#fff">ظهر السواق</text>
+    <path d="M40 500 C 80 470 120 460 160 462 L 186 452 C 196 448 202 462 192 468 L 170 482 C 140 500 100 520 40 540 Z" fill="#b98463" stroke="#7a5038" stroke-width="3"/>
+    <rect x="120" y="420" width="80" height="44" rx="4" fill="#e8e4d6" stroke="#6d7a62" stroke-width="3" transform="rotate(-10 160 442)"/>
+    <circle cx="110" cy="500" r="10" fill="#c9a43a" stroke="#7a6020" stroke-width="2"/><circle cx="128" cy="506" r="10" fill="#c9a43a" stroke="#7a6020" stroke-width="2"/>
+    <text x="100" y="580" font-family="Cairo" font-size="15" font-weight="800">إيد راكب قدّام + الباقي</text>
+  </svg>
+  <div class="tc">0:08–0:14</div>
+  <div class="sub">راكب قدّام: واحد لآخر الخط</div>
+  <div class="safe"></div><div class="safeb"></div>
+</div>
+<div class="body">
+  <h3>3 · عند السواق</h3>
+  <div class="row"><b>لقطة:</b> العربية واقفة. الراكب اللي قدّام يسلّم الورقة ويستلم الباقي في إيده: ورقة أصغر وفكة.</div>
+  <div class="row"><b>صوت:</b> «واحد لآخر الخط» + صوت فكة واضح.</div>
+  <div class="row"><b>اتّساق:</b> نفس الورقة اللي طلعت من آدم. الفئات مش باينة.</div>
+  <span class="tag">تصوير مطلوب: كتف سواق بإذن، والوش مش ظاهر</span>
+</div></div>
+
+<!-- 4 -->
+<div class="p"><div class="frame">
+  <svg viewBox="0 0 360 640">
+    <rect width="360" height="640" fill="#dcd6ca"/>
+    <polygon points="40,600 320,600 270,170 90,170" fill="#c9c2b2"/>
+    <rect x="125" y="215" width="50" height="60" rx="10" fill="#5b5f6b"/>
+    <rect x="80" y="320" width="200" height="34" rx="6" fill="#8b6f52"/>
+    <rect x="65" y="410" width="230" height="38" rx="6" fill="#8b6f52"/>
+    <rect x="45" y="510" width="270" height="44" rx="6" fill="#8b6f52"/>
+    <circle cx="270" cy="490" r="26" fill="#1f4e8c"/><text x="270" y="497" text-anchor="middle" font-family="Cairo" font-size="18" font-weight="900" fill="#fff">آدم</text>
+    <path d="M175 290 C 190 370 220 420 250 465" stroke="#f2b134" stroke-width="7" fill="none" marker-end="url(#b)"/>
+    <defs><marker id="b" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f2b134"/></marker></defs>
+    <text x="180" y="150" text-anchor="middle" font-family="Cairo" font-size="18" font-weight="900" fill="#1b1b1f">الاتجاه بيتعكس ↓</text>
+  </svg>
+  <div class="tc">0:14–0:21</div>
+  <div class="sub">راكب: باقي آخر الخط يا جماعة</div>
+  <div class="safe"></div><div class="safeb"></div>
+</div>
+<div class="body">
+  <h3>4 · الباقي راجع</h3>
+  <div class="row"><b>لقطة:</b> نفس الإيدين بالعكس: من قدّام لورا. الكاميرا تمشي ناحية آدم، وده عكس حركة اللقطة 2.</div>
+  <div class="row"><b>صوت:</b> «باقي آخر الخط يا جماعة» من راكب (صوت بس).</div>
+  <div class="row"><b>آخر إيد:</b> إيد آدم من اللقطة 1، بنفس الكم والإكسسوار.</div>
+  <span class="tag v">محتاج تحقق: الجملة دي بالظبط بتتقال على الخطوط؟</span>
+</div></div>
+
+<!-- 5 -->
+<div class="p"><div class="frame">
+  <svg viewBox="0 0 360 640">
+    <rect width="360" height="640" fill="#d9d4c8"/>
+    <path d="M60 520 C 60 420 120 380 200 380 C 270 380 320 420 320 470 C 320 520 280 560 200 560 C 130 560 60 560 60 520 Z" fill="#b98463" stroke="#7a5038" stroke-width="3"/>
+    <rect x="140" y="390" width="90" height="48" rx="4" fill="#e8e4d6" stroke="#6d7a62" stroke-width="3" transform="rotate(8 185 414)"/>
+    <circle cx="170" cy="470" r="16" fill="#c9a43a" stroke="#7a6020" stroke-width="3"/><circle cx="205" cy="478" r="16" fill="#c9a43a" stroke="#7a6020" stroke-width="3"/><circle cx="238" cy="466" r="16" fill="#c9a43a" stroke="#7a6020" stroke-width="3"/>
+    <path d="M150 330 l-10 -24 M190 322 l0 -26 M230 330 l10 -24" stroke="#1b1b1f" stroke-width="4" stroke-linecap="round"/>
+    <text x="190" y="610" text-anchor="middle" font-family="Cairo" font-size="16" font-weight="800">كفّ آدم · نفس الباقي</text>
+  </svg>
+  <div class="tc">0:21–0:24</div>
+  <div class="sub">آدم: أيوه، بتاعي. تسلم.</div>
+  <div class="safe"></div><div class="safeb"></div>
+</div>
+<div class="body">
+  <h3>5 · القفلة</h3>
+  <div class="row"><b>لقطة:</b> كلوز على كفّ آدم والفكة بتنزل فيه. نفس الورقة الصغيرة والفكة اللي في اللقطة 3.</div>
+  <div class="row"><b>صوت:</b> «أيوه، بتاعي. تسلم.» + نقرة فكة، وبعدها قطع.</div>
+  <div class="row"><b>نهاية:</b> لوجو صغير في آخر نص ثانية (اختياري).</div>
+  <span class="tag">تصوير مطلوب: إنسرت فكة + تسجيل صوت فكة</span>
+</div></div>
+
+<!-- غلاف -->
+<div class="p"><div class="frame">
+  <svg viewBox="0 0 360 640">
+    <rect width="360" height="640" fill="#d9d4c8"/>
+    <path d="M360 470 C 290 470 250 440 220 410 L 180 380 C 170 372 176 356 190 360 L 235 378 L 230 330 C 228 318 244 314 248 326 L 262 372 L 270 320 C 272 308 288 310 288 322 L 284 380 L 298 336 C 302 324 318 328 316 340 L 308 392 C 330 420 350 430 360 430 Z" fill="#b98463" stroke="#7a5038" stroke-width="3"/>
+    <path d="M0 400 C 60 400 100 380 130 360 L 160 352 C 172 350 174 366 162 370 L 140 380 C 110 410 60 440 0 440 Z" fill="#a87556" stroke="#6b4530" stroke-width="3"/>
+    <rect x="120" y="320" width="110" height="60" rx="4" fill="#e8e4d6" stroke="#6d7a62" stroke-width="3" transform="rotate(-10 175 350)"/>
+  </svg>
+  <div class="tc">غلاف</div>
+  <div class="ost" style="top:120px">إزاي الأجرة بتوصل للسواق؟</div>
+  <div class="safe"></div><div class="safeb"></div>
+</div>
+<div class="body">
+  <h3>الغلاف</h3>
+  <div class="row"><b>لقطة:</b> إيدين وقت تسليم الورقة، فريم من اللقطة 1 أو 2.</div>
+  <div class="row"><b>نص:</b> سؤال واحد بس، وفي التلت الأوسط عشان يفضل باين في قصّة شبكة البروفايل.</div>
+  <span class="tag">اختبار المصغّر في cover_tests.png</span>
+</div></div>
+
+</div>
+<div class="legend">
+  <span><i style="background:repeating-linear-gradient(45deg,#c8312b55 0 6px,transparent 6px 12px);border:2px dashed #c8312b"></i>منطقة أزرار المنصة: مافيش ترجمة جوّاها</span>
+  <span><i style="background:#1f4e8c"></i>نص على الشاشة</span>
+  <span><i style="background:#000a"></i>ترجمة: سطرين بحد أقصى</span>
+  <span><i style="background:#f2b134"></i>محتاج تصوير</span>
+  <span><i style="background:#fde2df"></i>محتاج تحقق</span>
+  <span>الرسومات تخطيطية ومؤقتة. الهوية والألوان مؤقتة لحد ما توصل ملفات «ع الناصية».</span>
+</div>
+</body>
+</html>
