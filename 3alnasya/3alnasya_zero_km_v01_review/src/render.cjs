@@ -19,9 +19,9 @@ const si = process.argv.indexOf('--stills');
   const n = FPS * DUR;
   for (let i = 0; i < n; i++) { await seek(i / FPS); await p.screenshot({ path: path.join(tmp, `f${String(i).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 92 }); }
   await b.close();
-  const out = path.join(D, 'preview_zero_km_v01_DRAFT.mp4');
+  const out = path.join(D, process.env.OUT || 'preview_zero_km_v01_DRAFT.mp4');
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', path.join(tmp, 'f%04d.jpg'),
-    '-i', path.join(D, "audio", "mix_v01.wav"), '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '20', '-preset', 'medium',
+    '-i', path.join(D, "audio", process.env.AUDIO || "mix_v01.wav"), '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '20', '-preset', 'medium',
     '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], { stdio: 'inherit' });
   fs.rmSync(tmp, { recursive: true, force: true });
   console.log(out);
