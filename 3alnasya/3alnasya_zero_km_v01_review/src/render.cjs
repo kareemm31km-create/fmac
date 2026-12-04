@@ -1,7 +1,7 @@
 // node src/render_animatic.cjs [--stills 0.5,5,12]  → preview_zero_km_v01_DRAFT.mp4
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
-const D = path.resolve(__dirname, '..'), FPS = 25, DUR = 31;
+const D = path.resolve(__dirname, '..'), FPS = 25, DUR = 34;
 const si = process.argv.indexOf('--stills');
 (async () => {
   const b = await chromium.launch();

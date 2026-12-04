@@ -44,6 +44,10 @@ def hit():
 for a, b, _ in tl['shots'][1:]: place(fx, whoosh(), a - .25)
 for at in (3.9, 11.5, 14.2, 29.4): place(fx, hit(), at)
 place(fx, whoosh() * .6, 21.2)
+def chime():
+    L = int(1.6 * SR); tt = np.arange(L) / SR
+    return sum(a * np.sin(2 * np.pi * f * tt) * np.exp(-3 * tt) for f, a in [(1318.5, .35), (1975.5, .2), (2637, .12)])
+place(fx, chime(), 31.15)
 
 env = np.convolve((np.abs(vo) > .02).astype(float), np.ones(int(.25 * SR)) / int(.25 * SR), 'same')
 mix = vo + .16 * mus * (1 - .5 * np.clip(env * 2, 0, 1)) + fx
