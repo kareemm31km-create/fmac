@@ -73,19 +73,28 @@ body { width:1080px; height:1920px; overflow:hidden; background:#1a1512; font-fa
 @keyframes blink { to { fill:var(--gold) } }
 
 /* النجمة */
-#sh3 .frame { left:140px; top:360px; width:800px; height:800px; animation: kb3 5.25s linear 8.6s both; }
+#sh3 .fa { left:140px; top:360px; width:800px; height:800px; animation: on 0s 8.6s both, off 0s 11.45s forwards, kb3 2.85s linear 8.6s both; }
 @keyframes kb3 { from { transform:scale(1.06) rotate(-1deg) } to { transform:scale(1) } }
-#sh3 .in { background:repeating-conic-gradient(from 45deg at 50% 50%, #d8d1c4 0 25%, #c9c0b0 0 50%) 0 0/160px 160px; }
-#sh3 .in svg { position:absolute; left:110px; top:110px; width:544px; height:544px; }
+.photo { position:absolute; inset:0; background-size:cover; background-position:center; }
+#sh3 .fa .photo { background-image:url(../assets/photos/star_floor_sq.jpg); transform-origin:50% 50%; animation: zstar 2.85s cubic-bezier(.4,0,.3,1) 8.6s both; }
+@keyframes zstar { from { transform:scale(1) rotate(0) } to { transform:scale(1.9) rotate(8deg) } }
+#sh3 .ring { position:absolute; left:50%; top:50%; width:300px; height:300px; margin:-150px 0 0 -150px; border:8px solid var(--gold); border-radius:50%;
+  box-shadow:0 0 0 6px #0006, 0 0 40px var(--gold); opacity:0; animation: ringin .5s cubic-bezier(.2,1.6,.4,1) 9.7s both; }
+@keyframes ringin { from { opacity:0; transform:scale(2.2) } to { opacity:1; transform:scale(1) } }
+#sh3 .fb { left:90px; top:440px; width:900px; height:860px; opacity:0; animation: on 0s 11.45s both, popin .45s cubic-bezier(.2,1.3,.4,1) 11.45s both; }
+@keyframes popin { from { transform:scale(.85) rotate(2deg) } to { transform:none } }
+#sh3 .fb .photo { background-image:url(../assets/photos/post_office_crop.jpg); animation: pan 2.4s linear 11.45s both; }
+@keyframes pan { from { transform:scale(1.12) translateX(20px) } to { transform:scale(1.02) translateX(-10px) } }
 #sh3 .credit { top:1185px; }
+#sh3 .ca { animation: on 0s 8.6s both, off 0s 11.45s forwards; }
+#sh3 .cb { top:1325px; opacity:0; animation: on 0s 11.45s both; }
 
 /* اليافطة ← النجمة (إنفوجرافيك) */
 #sh5 .f1 { left:70px; top:430px; width:430px; height:540px; transform:rotate(-3deg); animation: inL .5s cubic-bezier(.2,1.3,.4,1) 18.7s both; }
 #sh5 .f2 { left:580px; top:560px; width:430px; height:430px; transform:rotate(3deg); animation: inR .5s cubic-bezier(.2,1.3,.4,1) 19.0s both; }
 @keyframes inL { from { transform:translateX(-120%) rotate(-12deg) } to { transform:rotate(-3deg) } }
 @keyframes inR { from { transform:translateX(120%) rotate(12deg) } to { transform:rotate(3deg) } }
-#sh5 .f2 .in { background:repeating-conic-gradient(from 45deg at 50% 50%, #d8d1c4 0 25%, #c9c0b0 0 50%) 0 0/120px 120px; }
-#sh5 .f2 svg { width:80%; height:80%; margin:10%; }
+#sh5 .f2 .photo { background-image:url(../assets/photos/star_floor_sq.jpg); transform:scale(1.5); }
 #sh5 .link { position:absolute; left:0; top:0; width:1080px; height:1920px; }
 #sh5 .link path { fill:none; stroke:var(--gold); stroke-width:9; stroke-dasharray:4 22; stroke-linecap:round; stroke-dashoffset:900;
   animation: dash 2.6s cubic-bezier(.5,0,.3,1) 21.3s both; }
@@ -122,13 +131,15 @@ body { width:1080px; height:1920px; overflow:hidden; background:#1a1512; font-fa
 </div>
 <div class="shot" id="sh2">{{MAP_IN}}</div>
 <div class="shot" id="sh3">
-  <div class="frame"><div class="in">{{STAR}}</div></div>
-  <div class="credit">النجمة في أرضية مبنى البريد – العتبة <span class="ill">رسم توضيحي · مكان صورة حقيقية</span></div>
+  <div class="frame fa"><div class="in"><div class="photo"></div><div class="ring"></div></div></div>
+  <div class="credit ca">النجمة في أرضية مبنى البريد – العتبة <span class="ill">صورة حقيقية · المصدر يُضاف</span></div>
+  <div class="frame fb"><div class="in"><div class="photo"></div></div></div>
+  <div class="credit cb">مبنى البريد – ميدان العتبة <span class="ill">صورة حقيقية · المصدر يُضاف</span></div>
 </div>
 <div class="shot" id="sh4">{{MAP_OUT}}</div>
 <div class="shot" id="sh5">
   <div class="frame f1"><div class="in">{{SIGN_HL}}</div></div>
-  <div class="frame f2"><div class="in">{{STAR_SMALL}}</div></div>
+  <div class="frame f2"><div class="in"><div class="photo"></div></div></div>
   <svg class="link" viewBox="0 0 1080 1920"><path d="M300 980 C 380 1180 720 1180 795 1000"/></svg>
   <div class="lbl" style="right:150px;animation:fade .3s 19s both">«١٠٠ كم»</div>
   <div class="lbl" style="left:150px;top:1010px;animation:fade .3s 23.4s both">الكيلو صفر ⭐</div>
