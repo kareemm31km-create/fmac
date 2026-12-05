@@ -1,12 +1,12 @@
 // node src/render_animatic.cjs [--stills 0.5,5,12]  → preview_zero_km_v01_DRAFT.mp4
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
-const D = path.resolve(__dirname, '..'), FPS = 25, DUR = 34;
+const D = path.resolve(__dirname, '..'), FPS = 25, DUR = +(process.env.DUR || 34);
 const si = process.argv.indexOf('--stills');
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-  await p.goto('file://' + path.join(__dirname, "reel.html"));
+  await p.goto('file://' + path.join(__dirname, process.env.PAGE || "reel.html"));
   await p.evaluate(() => document.fonts.ready);
   const seek = (t) => p.evaluate((t) => {
     for (const a of document.getAnimations()) { a.pause(); a.currentTime = t * 1000; }

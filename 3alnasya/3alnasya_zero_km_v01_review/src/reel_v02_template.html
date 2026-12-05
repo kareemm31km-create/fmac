@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>صفر كيلو v02</title>
+<style>
+@font-face { font-family:Cairo; font-weight:600; src:url(cairo-arabic-600-normal.woff2); unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF; }
+@font-face { font-family:Cairo; font-weight:800; src:url(cairo-arabic-800-normal.woff2); unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF; }
+@font-face { font-family:Cairo; font-weight:900; src:url(cairo-arabic-900-normal.woff2); unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF; }
+@font-face { font-family:Cairo; font-weight:400 900; src:url(cairo-latin-700-normal.woff2); unicode-range:U+0000-00FF; }
+:root { --cream:#fbf1de; --red:#ff6e5a; --cyan:#44c3f0; --gold:#ffd23f; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { width:1080px; height:1920px; overflow:hidden; background:#1a1512; font-family:Cairo; }
+.st { position:relative; width:1080px; height:1920px; overflow:hidden; }
+@keyframes on { to { opacity:1 } }
+@keyframes off { to { opacity:0 } }
+@keyframes fade { from { opacity:0 } to { opacity:1 } }
+
+/* حيطة طوب غامقة + فينييت + جزيئات */
+.wall { position:absolute; inset:-40px; animation: drift 31s linear both;
+  background:
+    linear-gradient(#0000 0 92%, #0d0a08 92% 100%) 0 0/100% 70px,
+    linear-gradient(90deg, #0000 0 96%, #0d0a08 96% 100%) 0 0/150px 140px,
+    linear-gradient(90deg, #0000 0 96%, #0d0a08 96% 100%) 75px 70px/150px 140px,
+    linear-gradient(#33281f, #2a211a); }
+@keyframes drift { from { transform:scale(1.04) translateY(0) } to { transform:scale(1.1) translateY(-20px) } }
+.vig { position:absolute; inset:0; background:radial-gradient(ellipse 75% 60% at 50% 45%, #0000 30%, #000c 100%); }
+.dust { position:absolute; width:6px; height:6px; border-radius:50%; background:#ffe9b8; opacity:.35; animation: float 9s linear infinite; }
+@keyframes float { from { transform:translateY(0) } to { transform:translateY(-600px) } }
+
+/* هيدر ثابت */
+.header { position:absolute; top:70px; left:0; right:0; text-align:center; z-index:8; }
+.header span { color:var(--cream); font:800 34px/1 Cairo; padding:10px 26px 16px; border-radius:30px; background:#0007; border:2px solid #fbf1de55; }
+.header i { font-style:normal; color:var(--gold); }
+.title { position:absolute; top:150px; left:0; right:0; text-align:center; color:#fff; font:900 92px/1.2 Cairo; text-shadow:0 6px 18px #000; }
+
+.shot { position:absolute; inset:0; opacity:0; }
+{{SHOTS_CSS}}
+
+/* برواز */
+.frame { position:absolute; padding:18px; background:linear-gradient(135deg,#8a6426,#e7c36a 30%,#b8893b 60%,#f2d58a 80%,#8a6426);
+  box-shadow:0 30px 60px #000a, inset 0 0 0 3px #5a3f14; border-radius:6px; }
+.frame .in { position:relative; width:100%; height:100%; overflow:hidden; background:#ddd; box-shadow:inset 0 0 30px #0008; }
+.frame svg { width:100%; height:100%; display:block; }
+.credit { position:absolute; left:0; right:0; text-align:center; color:#fff; opacity:.85; font:600 22px/1.3 Cairo; text-shadow:0 2px 4px #000; }
+.ill { display:inline-block; background:#fff; color:#1b1b1f; font:800 22px/1 Cairo; padding:6px 14px 10px; border-radius:20px; margin-inline-start:10px; }
+
+#sh1 .frame { left:150px; top:330px; width:780px; height:960px; animation: kb1 5.9s linear both; }
+@keyframes kb1 { from { transform:scale(.96) } to { transform:scale(1.04) } }
+.s-ar { font:900 54px Cairo; fill:#fff; direction:rtl; }
+.s-en { font:800 26px Cairo; fill:#fff; letter-spacing:3px; }
+.s-km { font:900 64px Cairo; fill:#fff; }
+.s-km.hl { fill:var(--gold); }
+.s-unit { font:800 24px Cairo; fill:#fff; }
+.lane { animation: lane .5s steps(2) infinite; }
+@keyframes lane { 50% { opacity:.3 } }
+
+/* خريطة مسطّحة */
+.map { position:absolute; left:30px; top:300px; width:1020px; height:1000px; }
+.land { fill:#f1e4cc; stroke:#fff6e3; stroke-width:5; filter:drop-shadow(0 18px 30px #000a); }
+.nile { fill:none; stroke:var(--cyan); stroke-width:8; stroke-linecap:round; }
+.ray { fill:none; stroke:var(--red); stroke-width:5; stroke-dasharray:1; stroke-dashoffset:1; stroke-linecap:round; animation: draw 1s cubic-bezier(.5,0,.3,1) both; }
+.ray.out { stroke:#2a3f6e; stroke-width:4; animation-duration:1.3s; }
+@keyframes draw { to { stroke-dashoffset:0 } }
+.pin { opacity:0; animation: drop .45s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes drop { from { opacity:0; transform:translateY(-60px) } to { opacity:1; transform:none } }
+.pinb { fill:var(--red); stroke:#fff; stroke-width:3; }
+.cname { font:800 30px Cairo; fill:#2a211a; paint-order:stroke; stroke:#f1e4cc; stroke-width:8px; opacity:0; animation: fade .3s both; }
+.cairo { fill:var(--gold); stroke:#2a211a; stroke-width:5; transform-box:fill-box; transform-origin:center; animation: pulse .5s ease-in-out infinite alternate; }
+@keyframes pulse { to { transform:scale(1.5) } }
+.mstar { animation: spinin .7s cubic-bezier(.2,1.5,.4,1) both; }
+@keyframes spinin { from { transform:scale(0) rotate(-90deg) } to { transform:none } }
+#sh2 .map { animation: zin 1.1s cubic-bezier(.6,0,.3,1) 7.35s both; transform-origin:57% 28%; }
+@keyframes zin { to { transform:scale(1.9) } }
+#sh6 .pinb { animation: blink .8s ease-in-out 25.5s infinite alternate; }
+@keyframes blink { to { fill:var(--gold) } }
+
+/* النجمة */
+#sh3 .frame { left:140px; top:360px; width:800px; height:800px; animation: kb3 5.25s linear 8.6s both; }
+@keyframes kb3 { from { transform:scale(1.06) rotate(-1deg) } to { transform:scale(1) } }
+#sh3 .in { background:repeating-conic-gradient(from 45deg at 50% 50%, #d8d1c4 0 25%, #c9c0b0 0 50%) 0 0/160px 160px; }
+#sh3 .in svg { position:absolute; left:110px; top:110px; width:544px; height:544px; }
+#sh3 .credit { top:1185px; }
+
+/* اليافطة ← النجمة (إنفوجرافيك) */
+#sh5 .f1 { left:70px; top:430px; width:430px; height:540px; transform:rotate(-3deg); animation: inL .5s cubic-bezier(.2,1.3,.4,1) 18.7s both; }
+#sh5 .f2 { left:580px; top:560px; width:430px; height:430px; transform:rotate(3deg); animation: inR .5s cubic-bezier(.2,1.3,.4,1) 19.0s both; }
+@keyframes inL { from { transform:translateX(-120%) rotate(-12deg) } to { transform:rotate(-3deg) } }
+@keyframes inR { from { transform:translateX(120%) rotate(12deg) } to { transform:rotate(3deg) } }
+#sh5 .f2 .in { background:repeating-conic-gradient(from 45deg at 50% 50%, #d8d1c4 0 25%, #c9c0b0 0 50%) 0 0/120px 120px; }
+#sh5 .f2 svg { width:80%; height:80%; margin:10%; }
+#sh5 .link { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+#sh5 .link path { fill:none; stroke:var(--gold); stroke-width:9; stroke-dasharray:4 22; stroke-linecap:round; stroke-dashoffset:900;
+  animation: dash 2.6s cubic-bezier(.5,0,.3,1) 21.3s both; }
+@keyframes dash { to { stroke-dashoffset:0 } }
+#sh5 .lbl { position:absolute; top:1010px; color:#fff; font:800 34px Cairo; text-shadow:0 2px 6px #000; }
+
+/* بادجات */
+.stamp { position:absolute; left:0; right:0; text-align:center; z-index:7; opacity:0; }
+.stamp span { display:inline-block; font:900 62px/1.25 Cairo; padding:6px 34px 16px; border-radius:16px; box-shadow:0 10px 0 #0006;
+  animation: pop .45s cubic-bezier(.2,1.7,.4,1) both; transform:rotate(-3deg); }
+@keyframes pop { from { transform:scale(.2) rotate(-12deg) } to { transform:scale(1) rotate(-3deg) } }
+.stamp.r span { background:var(--red); color:#fff; }
+.stamp.c span { background:var(--cyan); color:#0d1b2a; }
+.stamp.y span { background:var(--gold); color:#1a1512; }
+
+/* ترجمة + لوجو */
+.sub { position:absolute; top:1400px; left:80px; right:160px; text-align:center; z-index:9; opacity:0; }
+.pill { display:inline-block; background:#0b0907d9; color:var(--cream); font:800 50px/1.45 Cairo; padding:8px 28px 16px; border-radius:24px; border:2px solid #fbf1de22; }
+.kA { color:var(--cyan); font-weight:900; }
+.kS { color:var(--red); font-weight:900; }
+.logo { position:absolute; bottom:60px; left:50%; width:270px; height:150px; transform:translateX(-50%); z-index:9; border-radius:24px;
+  background:#fbf1de url(../assets/logo_3alnasya.png) center/84% no-repeat; box-shadow:0 8px 24px #000a; }
+.wm { position:absolute; top:20px; left:20px; z-index:10; background:#c8312b; color:#fff; font:800 24px/1 Cairo; padding:6px 12px 10px; border-radius:6px; }
+</style></head><body><div class="st">
+<div class="wall"></div><div class="vig"></div>
+<div class="dust" style="left:120px;top:1500px;animation-delay:-1s"></div><div class="dust" style="left:300px;top:1700px;animation-delay:-4s"></div>
+<div class="dust" style="left:520px;top:1600px;animation-delay:-2s"></div><div class="dust" style="left:760px;top:1750px;animation-delay:-6s"></div>
+<div class="dust" style="left:920px;top:1550px;animation-delay:-3s"></div><div class="dust" style="left:640px;top:1850px;animation-delay:-7s"></div>
+<div class="dust" style="left:200px;top:1250px;animation-delay:-5s"></div><div class="dust" style="left:860px;top:1300px;animation-delay:-8s"></div>
+
+<div class="shot" id="sh1">
+  <div class="title" style="animation:fade .3s .1s both">١٠٠ كيلو… لحد فين؟</div>
+  <div class="frame"><div class="in">{{SIGN}}</div></div>
+</div>
+<div class="shot" id="sh2">{{MAP_IN}}</div>
+<div class="shot" id="sh3">
+  <div class="frame"><div class="in">{{STAR}}</div></div>
+  <div class="credit">النجمة في أرضية مبنى البريد – العتبة <span class="ill">رسم توضيحي · مكان صورة حقيقية</span></div>
+</div>
+<div class="shot" id="sh4">{{MAP_OUT}}</div>
+<div class="shot" id="sh5">
+  <div class="frame f1"><div class="in">{{SIGN_HL}}</div></div>
+  <div class="frame f2"><div class="in">{{STAR_SMALL}}</div></div>
+  <svg class="link" viewBox="0 0 1080 1920"><path d="M300 980 C 380 1180 720 1180 795 1000"/></svg>
+  <div class="lbl" style="right:150px;animation:fade .3s 19s both">«١٠٠ كم»</div>
+  <div class="lbl" style="left:150px;top:1010px;animation:fade .3s 23.4s both">الكيلو صفر ⭐</div>
+</div>
+<div class="shot" id="sh6">{{MAP_CTA}}</div>
+
+{{STAMPS}}
+<div class="header"><span>صفر كيلو • <i>القاهرة بتبدأ منين؟</i></span></div>
+{{SUBS}}
+<div class="logo"></div>
+<div class="wm">مسودة · مش للنشر</div>
+</div></body></html>
